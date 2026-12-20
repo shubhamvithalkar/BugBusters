@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { FIXTURES, USER, api, assetUrl, fixtureUrl, getActiveUser, getVerifiedBy, post } from "./api.js";
 import LineageMap, { Legend, nodeState } from "./LineageMap.jsx";
 import BeforeAfterDiorama3D from "./components/BeforeAfterDiorama3D.jsx";
-import { ACTION_LABELS, SINKS, niceTime, placeLabel, sinkOf, sortBySink } from "./labels.js";
+import { ACTION_LABELS, SINKS, fieldLabel, niceTime, placeLabel, sinkOf, sortBySink } from "./labels.js";
 import { Badge, Card, Details, Icon, Modal, Notice, Spinner, Table, Tile, ToggleSwitch } from "./ui.jsx";
 
 const STATE_TONE = { holds: "warn", kept: "info", cleared: "ok", none: "neutral" };
@@ -97,6 +97,7 @@ export default function Data({ session }) {
   const [checkedAt, setCheckedAt] = useState("");
   const [live, setLive] = useState(false);
   const [mapMode, setMapMode] = useState("2d");
+  const [piiOpen, setPiiOpen] = useState(null);   // which at-rest PII chip is expanded
 
   const [step, setStep] = useState(null); // null | "review" | "code"
   const [code, setCode] = useState(null);
@@ -624,8 +625,20 @@ export default function Data({ session }) {
                 <div>
                   <div className="muted" style={{ fontSize: 12, marginBottom: 4 }}>Detected PII fields in remaining rows</div>
                   <div className="chips">
-                    {scan.pii_fields.map(f => <span className="chip" key={f}>{f}</span>)}
+                    {scan.pii_fields.map(f => (
+                      <button type="button" key={f} className={"chip chip-btn" + (piiOpen === f ? " on" : "")}
+                        aria-expanded={piiOpen === f} onClick={() => setPiiOpen(piiOpen === f ? null : f)}>
+                        {fieldLabel(f)}
+                      </button>
+                    ))}
                   </div>
+                  {piiOpen && (
+                    <div className="muted" role="status" style={{ fontSize: 12.5, marginTop: 6 }}>
+                      <p><strong>{fieldLabel(piiOpen)}</strong> <code>{piiOpen}</code></p>
+                      <p>These rows belong to customers who have not asked for deletion, so their details stay.</p>
+                      <p>When a customer is erased, this field is blanked in all of their rows in this export file.</p>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

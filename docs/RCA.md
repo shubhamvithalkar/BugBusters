@@ -45,6 +45,26 @@ Guidance only; none of this is legal advice.
 
 Dashboard shows readable action labels and timestamps; tab panel and `aria-controls` added; `verify_cert.py` accepts `--fingerprint` so the check does not trust only the server being checked; the word "guarantees" removed from a docstring; fixtures regenerated.
 
+## Team-reported bugs (20 Dec 2026)
+
+Reported from the live dashboard. Both reproduced on `origin/main` (4b5fecd) and fixed on `fix/footprint-buttons-orders-summary`.
+
+### 1. "The buttons are not working" in Data Footprint → At-Rest Export Monitor
+
+- **Symptom.** The `ship_address` and `ship_phone` pills under "Detected PII fields in remaining rows" did nothing when clicked.
+- **Root cause.** They were never buttons. `Data.jsx` rendered them as `<span className="chip">`, and `.chip` has a border, rounded corners and a tinted background, so they look exactly like the small buttons around them. They also showed raw column names (`ship_address`), unlike every other chip in the app, which goes through `fieldLabel`. Every real button on the page (re-scan, deletion check, clock controls, erase, verify) was checked against a live server and works; the POSTs return 200.
+- **Fix.** The pills are now real buttons (`.chip-btn`: pointer cursor, hover and focus styles, `aria-expanded`). Clicking one opens a short explanation: these rows belong to customers who have not asked for deletion, and the field is blanked in an erased customer's rows. Labels use `fieldLabel`, and the two new sentences are in `i18nDict.js` (HI/KN first drafts).
+- **Why "1032 rows hold PII" and "0%" are not a bug.** Only `user_402` was erased, so only that person's 5 export rows are blank. The other rows belong to people who did not ask.
+- **Guard.** Checked in the browser on a live server: both chips open and close, and the text switches language.
+
+### 2. Erasure summary listed "Orders (delivery address and phone)" under "What we deleted"
+
+- **Symptom.** The plain-words message to the customer listed orders as deleted, then said under "What we kept" that order records are kept for accounting and tax.
+- **Root cause.** `notices.render_erasure_summary` put every place that changed (anything but `retain`) under "What we deleted". The orders action is `null_fields`: the delivery address and phone are blanked, but the order row stays. "Changed" was treated as "deleted", so the same records appeared in both sections. The counts at the top were inflated by the same 5 rows.
+- **Fix.** `KEPT_IN_SUMMARY = {"shop.db:orders"}` keeps orders out of the deleted list and its counts. The "What we kept" line already says the order records no longer hold the name, phone or address, so the person is still told the details were removed. Applies to EN, HI and KN. The hand-made static fixture `fixtures/erasure_summary.json` (used by GitHub Pages) was regenerated from the fixed renderer.
+- **Not changed on purpose.** The November orders export still counts as deleted: it is a copy, and its personal fields are blanked, not kept for a legal reason. The signed certificate still records every place touched, orders included, because it is the audit record.
+- **Guard.** `governance/tests/unit/test_erasure_summary.py`: orders are absent from the deleted block in all three languages, and the counts cover only deleted places.
+
 ## Not fixed, and why (now written in `LIMITATIONS.md`)
 
 - **Whole-chain rewrite by someone with host access.** Needs an external anchor; the head hash on each certificate only narrows it.

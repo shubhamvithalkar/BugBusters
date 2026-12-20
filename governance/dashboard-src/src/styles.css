@@ -212,6 +212,9 @@ h1, h2, h3, h4, p { margin: 0; }
   font-size: 12px;
   font-weight: 500;
 }
+.chip-btn { cursor: pointer; font-family: inherit; }
+.chip-btn:hover, .chip-btn.on { border-color: var(--cobalt-bd); color: var(--cobalt); background: var(--cobalt-bg); }
+.chip-btn:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 1px; }
 .hash-pill {
   display: inline-flex;
   align-items: center;

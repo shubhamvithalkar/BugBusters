@@ -212,9 +212,15 @@ HOLD_TEXT = {
 }
 
 
+KEPT_IN_SUMMARY = {"shop.db:orders"}   # records kept with personal fields blanked; explained under "What we kept"
+
+
 def render_erasure_summary(cert_body: Dict, lang: str, vendor_status: str, hold_years: int, contact: str) -> str:
     """Plain-words summary of what was deleted and kept. Built from counts and place names only: no personal values."""
-    changed = [l for l in cert_body["locations"] if l["found"] > 0 and l["action"] != "retain"]
+    # Order rows are kept (only the delivery address and phone are blanked), and the "What we kept"
+    # section already says so. Listing them under "What we deleted" too told the person the opposite.
+    changed = [l for l in cert_body["locations"]
+               if l["found"] > 0 and l["action"] != "retain" and l["location"] not in KEPT_IN_SUMMARY]
     places = "\n".join("- %s (%d)" % (PLACE_NAMES.get(l["location"], {}).get(lang, l["location"]), l["found"]) for l in changed)
     vendor_key = vendor_status if vendor_status in VENDOR_LINES else "none"
     body = _load("erasure_summary", lang).substitute(
