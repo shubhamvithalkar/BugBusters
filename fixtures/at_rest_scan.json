@@ -1,0 +1,12 @@
+{
+ "location": "data/exports/orders_export_2026-11.json",
+ "exists": true,
+ "total_rows": 1037,
+ "rows_with_pii": 1032,
+ "rows_without_pii": 5,
+ "pii_fields": [
+  "ship_address",
+  "ship_phone"
+ ],
+ "guidance": "Guidance only. This tool helps with privacy tasks; it does not make any organisation legally compliant and is not legal advice."
+}

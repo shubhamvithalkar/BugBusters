@@ -1,0 +1,42 @@
+{
+ "user_id": "user_402",
+ "is_minor": false,
+ "guardian_verified": false,
+ "purposes": [
+  {
+   "purpose": "marketing_sms",
+   "fields": [
+    "users.name",
+    "users.phone",
+    "marketing_list.name",
+    "marketing_list.phone"
+   ],
+   "state": "granted",
+   "updated_at": "2026-12-20T10:00:00+05:30",
+   "enforced_action": "POST /api/marketing/send"
+  },
+  {
+   "purpose": "marketing_email",
+   "fields": [
+    "users.name",
+    "users.email",
+    "marketing_list.email",
+    "marketing_list.name"
+   ],
+   "state": "not_recorded",
+   "updated_at": "2026-12-20T10:00:00+05:30",
+   "enforced_action": null
+  },
+  {
+   "purpose": "analytics",
+   "fields": [
+    "data/analytics/events_*.json.user",
+    "data/analytics/events_*.json.phone_hash_hint",
+    "data/analytics/events_*.json.city"
+   ],
+   "state": "not_recorded",
+   "updated_at": "2026-12-20T10:00:00+05:30",
+   "enforced_action": null
+  }
+ ]
+}

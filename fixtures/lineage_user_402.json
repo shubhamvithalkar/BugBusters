@@ -1,0 +1,375 @@
+{
+ "subject_ref": "ff39f7ed728f6835bee0c49dc90e8d22cc55b6e2c7ad218927f1ea779f69b802",
+ "findings": [
+  {
+   "layer": "sqlite",
+   "location": "shop.db:users",
+   "record_key": "user_402",
+   "fields": [
+    "name",
+    "email",
+    "phone",
+    "dob",
+    "city",
+    "pincode",
+    "address"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "sqlite",
+   "location": "shop.db:orders",
+   "record_key": "853",
+   "fields": [
+    "ship_address",
+    "ship_phone"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "sqlite",
+   "location": "shop.db:orders",
+   "record_key": "854",
+   "fields": [
+    "ship_address",
+    "ship_phone"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "sqlite",
+   "location": "shop.db:orders",
+   "record_key": "855",
+   "fields": [
+    "ship_address",
+    "ship_phone"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "sqlite",
+   "location": "shop.db:orders",
+   "record_key": "856",
+   "fields": [
+    "ship_address",
+    "ship_phone"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "sqlite",
+   "location": "shop.db:orders",
+   "record_key": "857",
+   "fields": [
+    "ship_address",
+    "ship_phone"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "sqlite",
+   "location": "shop.db:tickets",
+   "record_key": "146",
+   "fields": [
+    "message"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "sqlite",
+   "location": "shop.db:tickets",
+   "record_key": "147",
+   "fields": [
+    "message"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "sqlite",
+   "location": "shop.db:marketing_list",
+   "record_key": "297",
+   "fields": [
+    "email",
+    "name",
+    "phone"
+   ],
+   "match_kind": "email",
+   "count": 1
+  },
+  {
+   "layer": "log",
+   "location": "logs/app.log",
+   "record_key": "line:853",
+   "fields": [
+    "name",
+    "phone",
+    "address"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "log",
+   "location": "logs/app.log",
+   "record_key": "line:854",
+   "fields": [
+    "name",
+    "phone",
+    "address"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "log",
+   "location": "logs/app.log",
+   "record_key": "line:855",
+   "fields": [
+    "name",
+    "phone",
+    "address"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "log",
+   "location": "logs/app.log",
+   "record_key": "line:856",
+   "fields": [
+    "name",
+    "phone",
+    "address"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "log",
+   "location": "logs/app.log",
+   "record_key": "line:857",
+   "fields": [
+    "name",
+    "phone",
+    "address"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "log",
+   "location": "logs/app.log",
+   "record_key": "line:1183",
+   "fields": [
+    "email",
+    "msg"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "log",
+   "location": "logs/app.log",
+   "record_key": "line:1184",
+   "fields": [
+    "email",
+    "msg"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "log",
+   "location": "logs/app.log",
+   "record_key": "line:1289",
+   "fields": [
+    "phone"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "log",
+   "location": "logs/app.log",
+   "record_key": "line:1290",
+   "fields": [
+    "name",
+    "phone"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "log",
+   "location": "logs/access.log",
+   "record_key": "line:232",
+   "fields": [
+    "user_id"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "json",
+   "location": "data/exports/orders_export_2026-11.json",
+   "record_key": "index:852",
+   "fields": [
+    "ship_address",
+    "ship_phone"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "json",
+   "location": "data/exports/orders_export_2026-11.json",
+   "record_key": "index:853",
+   "fields": [
+    "ship_address",
+    "ship_phone"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "json",
+   "location": "data/exports/orders_export_2026-11.json",
+   "record_key": "index:854",
+   "fields": [
+    "ship_address",
+    "ship_phone"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "json",
+   "location": "data/exports/orders_export_2026-11.json",
+   "record_key": "index:855",
+   "fields": [
+    "ship_address",
+    "ship_phone"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "json",
+   "location": "data/exports/orders_export_2026-11.json",
+   "record_key": "index:856",
+   "fields": [
+    "ship_address",
+    "ship_phone"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "json",
+   "location": "data/cache/session_cache.json",
+   "record_key": "user_402",
+   "fields": [
+    "name",
+    "email"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  },
+  {
+   "layer": "json",
+   "location": "data/backups/users_backup_2026-10-31.json",
+   "record_key": "index:401",
+   "fields": [
+    "name",
+    "email",
+    "phone",
+    "dob",
+    "city",
+    "pincode",
+    "address"
+   ],
+   "match_kind": "user_id",
+   "count": 1
+  }
+ ],
+ "summary": [
+  {
+   "layer": "sqlite",
+   "location": "shop.db:users",
+   "found": 1,
+   "action": "anonymise"
+  },
+  {
+   "layer": "sqlite",
+   "location": "shop.db:orders",
+   "found": 5,
+   "action": "null_fields"
+  },
+  {
+   "layer": "sqlite",
+   "location": "shop.db:tickets",
+   "found": 2,
+   "action": "redact_text"
+  },
+  {
+   "layer": "sqlite",
+   "location": "shop.db:marketing_list",
+   "found": 1,
+   "action": "delete_row"
+  },
+  {
+   "layer": "log",
+   "location": "logs/app.log",
+   "found": 9,
+   "action": "redact_text"
+  },
+  {
+   "layer": "log",
+   "location": "logs/access.log",
+   "found": 1,
+   "action": "retain"
+  },
+  {
+   "layer": "json",
+   "location": "data/exports/orders_export_2026-11.json",
+   "found": 5,
+   "action": "null_fields"
+  },
+  {
+   "layer": "json",
+   "location": "data/cache/session_cache.json",
+   "found": 1,
+   "action": "delete_key"
+  },
+  {
+   "layer": "json",
+   "location": "data/backups/users_backup_2026-10-31.json",
+   "found": 1,
+   "action": "anonymise"
+  },
+  {
+   "layer": "json",
+   "location": "data/analytics/events_*.json",
+   "found": 0,
+   "action": "delete_row"
+  },
+  {
+   "layer": "third_party",
+   "location": "vendor:sms_provider",
+   "found": 1,
+   "action": "vendor_delete"
+  }
+ ],
+ "possible_matches": [],
+ "possible_total": 0,
+ "searched_locations": 10,
+ "guidance": "Guidance only. This tool helps with privacy tasks; it does not make any organisation legally compliant and is not legal advice."
+}

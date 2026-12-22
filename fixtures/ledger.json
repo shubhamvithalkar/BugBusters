@@ -1,0 +1,45 @@
+{
+ "events": [
+  {
+   "ts": "2026-12-20T10:01:00+05:30",
+   "sim_ts": "2026-12-20T10:01:00",
+   "type": "consent.granted",
+   "subject_ref": "8176642b1efb4164713d8d389ea8eb39fdee8863f51a7a71ed0c4c65b992ac24",
+   "actor": "data_principal",
+   "purpose": "marketing_sms",
+   "details": {},
+   "seq": 1,
+   "payload_json": "{\"actor\":\"data_principal\",\"details\":{},\"purpose\":\"marketing_sms\",\"sim_ts\":\"2026-12-20T10:01:00\",\"subject_ref\":\"8176642b1efb4164713d8d389ea8eb39fdee8863f51a7a71ed0c4c65b992ac24\",\"ts\":\"2026-12-20T10:01:00+05:30\",\"type\":\"consent.granted\"}",
+   "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+   "hash": "333fa6bc85edbf132079cc2bbe6aded6e5191cf779100f7a204dde09f4f50a56"
+  },
+  {
+   "ts": "2026-12-20T10:02:00+05:30",
+   "sim_ts": "2026-12-20T10:02:00",
+   "type": "action.blocked",
+   "subject_ref": "8176642b1efb4164713d8d389ea8eb39fdee8863f51a7a71ed0c4c65b992ac24",
+   "actor": "data_principal",
+   "purpose": "marketing_sms",
+   "details": {
+    "reason": "not_recorded"
+   },
+   "seq": 2,
+   "payload_json": "{\"actor\":\"data_principal\",\"details\":{\"reason\":\"not_recorded\"},\"purpose\":\"marketing_sms\",\"sim_ts\":\"2026-12-20T10:02:00\",\"subject_ref\":\"8176642b1efb4164713d8d389ea8eb39fdee8863f51a7a71ed0c4c65b992ac24\",\"ts\":\"2026-12-20T10:02:00+05:30\",\"type\":\"action.blocked\"}",
+   "prev_hash": "333fa6bc85edbf132079cc2bbe6aded6e5191cf779100f7a204dde09f4f50a56",
+   "hash": "7a173c13eaf3f5df4d94f36492df582ff3c7dab4583ea84b505be1b4c311a1e8"
+  },
+  {
+   "ts": "2026-12-20T10:03:00+05:30",
+   "sim_ts": "2026-12-20T10:03:00",
+   "type": "consent.withdrawn",
+   "subject_ref": "8176642b1efb4164713d8d389ea8eb39fdee8863f51a7a71ed0c4c65b992ac24",
+   "actor": "data_principal",
+   "purpose": "marketing_sms",
+   "details": {},
+   "seq": 3,
+   "payload_json": "{\"actor\":\"data_principal\",\"details\":{},\"purpose\":\"marketing_sms\",\"sim_ts\":\"2026-12-20T10:03:00\",\"subject_ref\":\"8176642b1efb4164713d8d389ea8eb39fdee8863f51a7a71ed0c4c65b992ac24\",\"ts\":\"2026-12-20T10:03:00+05:30\",\"type\":\"consent.withdrawn\"}",
+   "prev_hash": "7a173c13eaf3f5df4d94f36492df582ff3c7dab4583ea84b505be1b4c311a1e8",
+   "hash": "10cf1f295d032ef2f2bdd8f0ccaee114dfd05fef7d0327d31a6ed75c2033bce0"
+  }
+ ]
+}

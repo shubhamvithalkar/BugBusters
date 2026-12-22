@@ -1,0 +1,9 @@
+{
+ "cert_id": "cert_43531477c007",
+ "valid": true,
+ "fingerprint": "29eb39342d4b1b0a",
+ "ledger_head_hash": "07a3517315cbac349d291bf71536510aca50887e6f307066e4c92a30bd7004ac",
+ "ledger_anchored": true,
+ "ledger_ok": true,
+ "guidance": "Guidance only. This tool helps with privacy tasks; it does not make any organisation legally compliant and is not legal advice."
+}

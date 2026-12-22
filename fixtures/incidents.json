@@ -1,0 +1,90 @@
+{
+ "incidents": [
+  {
+   "id": "inc_9da1161bce",
+   "detected_at": "2026-11-20T18:00:00",
+   "rules_fired": [
+    {
+     "rule": "R-EXPORT",
+     "score": 50,
+     "why": "Export endpoint used by staff_9, who is not on the export allowlist."
+    },
+    {
+     "rule": "R-BULK",
+     "score": 40,
+     "why": "500 rows returned in one response (limit 50)."
+    },
+    {
+     "rule": "R-NEWACTOR",
+     "score": 30,
+     "why": "staff_9 never appears in the access-log baseline."
+    },
+    {
+     "rule": "R-OFFHOURS",
+     "score": 20,
+     "why": "Access at Fri 18:00 is outside business hours (09:00 to 18:00, Monday to Friday)."
+    },
+    {
+     "rule": "R-VELOCITY",
+     "score": 40,
+     "why": "500 different people read by staff_9 within 10 minutes."
+    }
+   ],
+   "severity": "high",
+   "actor": "staff_9",
+   "endpoint": "/api/admin/export?table=users",
+   "table": "users",
+   "people_count": 500,
+   "people": [
+    {
+     "user_id": "user_001",
+     "fields": [
+      "address",
+      "city",
+      "dob",
+      "email",
+      "name",
+      "phone",
+      "pincode"
+     ]
+    },
+    {
+     "user_id": "user_002",
+     "fields": [
+      "address",
+      "city",
+      "dob",
+      "email",
+      "name",
+      "phone",
+      "pincode"
+     ]
+    },
+    {
+     "user_id": "user_003",
+     "fields": [
+      "address",
+      "city",
+      "dob",
+      "email",
+      "name",
+      "phone",
+      "pincode"
+     ]
+    }
+   ],
+   "fields": [
+    "address",
+    "city",
+    "dob",
+    "email",
+    "name",
+    "phone",
+    "pincode"
+   ],
+   "status": "open",
+   "board_report_due": "2026-11-23T18:00:00",
+   "people_truncated_for_fixture": true
+  }
+ ]
+}

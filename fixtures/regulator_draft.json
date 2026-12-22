@@ -1,0 +1,39 @@
+{
+ "stamp": "DRAFT - GUIDANCE ONLY",
+ "incident_id": "inc_9da1161bce",
+ "nature_of_breach": "Unauthorised or unexpected bulk read of the users table through /api/admin/export?table=users by actor staff_9.",
+ "detected_at": "2026-11-20T18:00:00",
+ "time_window": {
+  "start": "2026-11-20T18:00:00",
+  "end": "2026-11-20T18:00:00"
+ },
+ "data_categories": [
+  "Address",
+  "City",
+  "Date of birth",
+  "Email address",
+  "Name",
+  "PIN code",
+  "Phone number"
+ ],
+ "number_of_people_affected": 500,
+ "likely_consequences": "Unwanted contact or fraud attempts using the exposed details. Misuse not confirmed.",
+ "rules_fired": [
+  "R-EXPORT",
+  "R-BULK",
+  "R-NEWACTOR",
+  "R-OFFHOURS",
+  "R-VELOCITY"
+ ],
+ "measures_taken": [
+  "Incident recorded in the tamper-evident ledger.",
+  "Per-person plain-language alerts drafted and stored in English; Hindi and Kannada versions render on request. All need human review before sending.",
+  "Recommended next step: review the actor's access. The tool does not block or flag the actor on its own unless export blocking is switched on."
+ ],
+ "contact": "privacy@shop.example (demo address)",
+ "detailed_report_due": "2026-11-23T18:00:00",
+ "report_window_hours": 72,
+ "countdown": "72-hour window starts at detection (2026-11-20T18:00:00) and ends 2026-11-23T18:00:00",
+ "guidance": "Guidance only. This tool helps with privacy tasks; it does not make any organisation legally compliant and is not legal advice.",
+ "markdown": "# Incident report (DRAFT - GUIDANCE ONLY)\n\nIncident: inc_9da1161bce\n\n- **Nature of the breach:** Unauthorised or unexpected bulk read of the users table through /api/admin/export?table=users by actor staff_9.\n- **Detected at:** 2026-11-20T18:00:00\n- **Data categories:** Address, City, Date of birth, Email address, Name, PIN code, Phone number\n- **People affected:** 500\n- **Likely consequences:** Unwanted contact or fraud attempts using the exposed details. Misuse not confirmed.\n- **Rules fired:** R-EXPORT, R-BULK, R-NEWACTOR, R-OFFHOURS, R-VELOCITY\n- **Measures taken:**\n  - Incident recorded in the tamper-evident ledger.\n  - Per-person plain-language alerts drafted and stored in English; Hindi and Kannada versions render on request. All need human review before sending.\n  - Recommended next step: review the actor's access. The tool does not block or flag the actor on its own unless export blocking is switched on.\n- **Contact:** privacy@shop.example (demo address)\n- **Detailed report due:** 2026-11-23T18:00:00 (72 hours after detection)\n- **Countdown:** 72-hour window starts at detection (2026-11-20T18:00:00) and ends 2026-11-23T18:00:00\n\nGuidance only. This tool helps with privacy tasks; it does not make any organisation legally compliant and is not legal advice.\n"
+}

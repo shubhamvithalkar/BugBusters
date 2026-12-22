@@ -1,0 +1,185 @@
+{
+ "body": {
+  "cert_id": "cert_d9a28c833a23",
+  "version": 1,
+  "request_id": "req_demo",
+  "subject_ref": "8176642b1efb4164713d8d389ea8eb39fdee8863f51a7a71ed0c4c65b992ac24",
+  "trigger": "on_demand",
+  "requested_at": "2026-12-20T11:00:00+05:30",
+  "completed_at": "2026-12-20T11:00:02+05:30",
+  "locations": [
+   {
+    "layer": "sqlite",
+    "location": "shop.db:users",
+    "found": 1,
+    "action": "anonymise",
+    "remaining_after": 0,
+    "file_sha256_before": null,
+    "file_sha256_after": null
+   },
+   {
+    "layer": "sqlite",
+    "location": "shop.db:orders",
+    "found": 5,
+    "action": "null_fields",
+    "remaining_after": 0,
+    "file_sha256_before": null,
+    "file_sha256_after": null
+   },
+   {
+    "layer": "sqlite",
+    "location": "shop.db:tickets",
+    "found": 2,
+    "action": "redact_text",
+    "remaining_after": 0,
+    "file_sha256_before": null,
+    "file_sha256_after": null
+   },
+   {
+    "layer": "sqlite",
+    "location": "shop.db:marketing_list",
+    "found": 1,
+    "action": "delete_row",
+    "remaining_after": 0,
+    "file_sha256_before": null,
+    "file_sha256_after": null
+   },
+   {
+    "layer": "log",
+    "location": "logs/app.log",
+    "found": 8,
+    "action": "redact_text",
+    "remaining_after": 0,
+    "file_sha256_before": null,
+    "file_sha256_after": null
+   },
+   {
+    "layer": "log",
+    "location": "logs/access.log",
+    "found": 1,
+    "action": "retain",
+    "remaining_after": 0,
+    "file_sha256_before": null,
+    "file_sha256_after": null
+   },
+   {
+    "layer": "json",
+    "location": "data/exports/orders_export_2026-11.json",
+    "found": 5,
+    "action": "null_fields",
+    "remaining_after": 0,
+    "file_sha256_before": null,
+    "file_sha256_after": null
+   },
+   {
+    "layer": "json",
+    "location": "data/cache/session_cache.json",
+    "found": 1,
+    "action": "delete_key",
+    "remaining_after": 0,
+    "file_sha256_before": null,
+    "file_sha256_after": null
+   },
+   {
+    "layer": "json",
+    "location": "data/backups/users_backup_2026-10-31.json",
+    "found": 1,
+    "action": "anonymise",
+    "remaining_after": 0,
+    "file_sha256_before": null,
+    "file_sha256_after": null
+   },
+   {
+    "layer": "json",
+    "location": "data/analytics/events_*.json",
+    "found": 0,
+    "action": "delete_row",
+    "remaining_after": 0,
+    "file_sha256_before": null,
+    "file_sha256_after": null
+   }
+  ],
+  "kept_items": [
+   {
+    "location": "shop.db:users",
+    "fields": [
+     "id",
+     "created_at"
+    ],
+    "reason": "Row kept as a tombstone (ID only) so orders and tickets still join and nothing is orphaned."
+   },
+   {
+    "location": "shop.db:orders",
+    "fields": [
+     "id",
+     "user_id",
+     "item",
+     "amount",
+     "status",
+     "created_at"
+    ],
+    "reason": "Business record. Item, amount and status stay so sales totals do not change (basis for keeping is an assumption, not legal advice)."
+   },
+   {
+    "location": "shop.db:tickets",
+    "fields": [
+     "id",
+     "user_id",
+     "subject",
+     "created_at"
+    ],
+    "reason": "Ticket stays so support history and counts remain; free text is removed because it can hold contact details or health information."
+   },
+   {
+    "location": "shop.db:marketing_list",
+    "fields": [
+     "segment"
+    ],
+    "reason": "Row deleted; nothing references it. Matched by email or phone because it has no user_id."
+   },
+   {
+    "location": "logs/access.log",
+    "fields": [
+     "user_id"
+    ],
+    "reason": "Traffic data (user ID and staff ID only) is kept for security logging. Retention period is an assumption."
+   },
+   {
+    "location": "data/exports/orders_export_2026-11.json",
+    "fields": [
+     "order_id",
+     "user_id",
+     "item",
+     "amount",
+     "status",
+     "created_at"
+    ],
+    "reason": "Export keeps business columns so it still matches the orders table."
+   },
+   {
+    "location": "data/backups/users_backup_2026-10-31.json",
+    "fields": [
+     "id",
+     "created_at"
+    ],
+    "reason": "Backup record anonymised in place; a restore guard stops a restore from bringing the person back."
+   }
+  ],
+  "not_covered": [
+   "Copies held by third parties, for example the SMS provider that received marketing messages.",
+   "Exports, screenshots or files copied outside the app folders.",
+   "Backup media other than the backup file in data/backups.",
+   "Changes made directly on the host by someone with file access (the ledger can be rewritten from the start by that person).",
+   "Name variants below the match threshold (such as initials); these are listed for human review only."
+  ],
+  "integrity_checks": {
+   "orphans": 0,
+   "sums_unchanged": true
+  },
+  "ledger_head_hash": "10cf1f295d032ef2f2bdd8f0ccaee114dfd05fef7d0327d31a6ed75c2033bce0",
+  "guidance": "Guidance only. This tool helps with privacy tasks; it does not make any organisation legally compliant and is not legal advice."
+ },
+ "signature_b64": "ffHIZiedkMSfZ9yOKTJMYxbI9RRqle+x5je1su5mOFhZe/DNkkCTMN/mcQFxicm4XzgTgadlG/FP0xWJBr1qAg==",
+ "public_key_b64": "62pliAxKjRvvquU3n+Z/tSw7QBgiu/9uGy2gLsuPDLM=",
+ "fingerprint": "4f874a0eadc4387f"
+}

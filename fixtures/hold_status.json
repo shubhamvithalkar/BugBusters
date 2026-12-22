@@ -1,0 +1,14 @@
+{
+ "user_id": "user_402",
+ "rule_8_3": {
+  "active": false,
+  "mode": "auto",
+  "override": null,
+  "effective_from": "2027-05-13",
+  "min_days": 365,
+  "as_of": "2026-12-20"
+ },
+ "holds": [],
+ "note": "Sealed values are never shown by any service. Retrieval for an authorised request is a manual legal step.",
+ "guidance": "Guidance only. This tool helps with privacy tasks; it does not make any organisation legally compliant and is not legal advice."
+}

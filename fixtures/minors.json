@@ -1,0 +1,88 @@
+{
+ "total_minors": 45,
+ "in_marketing_list": 32,
+ "unverified_in_marketing_list": 32,
+ "minors": [
+  {
+   "user_id": "user_010",
+   "in_marketing_list": true,
+   "consent_state": "not_recorded",
+   "guardian_verified": false,
+   "marketing_allowed": false,
+   "block_reason": "not_recorded"
+  },
+  {
+   "user_id": "user_031",
+   "in_marketing_list": true,
+   "consent_state": "not_recorded",
+   "guardian_verified": false,
+   "marketing_allowed": false,
+   "block_reason": "not_recorded"
+  },
+  {
+   "user_id": "user_034",
+   "in_marketing_list": true,
+   "consent_state": "not_recorded",
+   "guardian_verified": false,
+   "marketing_allowed": false,
+   "block_reason": "not_recorded"
+  },
+  {
+   "user_id": "user_036",
+   "in_marketing_list": true,
+   "consent_state": "not_recorded",
+   "guardian_verified": false,
+   "marketing_allowed": false,
+   "block_reason": "not_recorded"
+  },
+  {
+   "user_id": "user_083",
+   "in_marketing_list": true,
+   "consent_state": "not_recorded",
+   "guardian_verified": false,
+   "marketing_allowed": false,
+   "block_reason": "not_recorded"
+  },
+  {
+   "user_id": "user_088",
+   "in_marketing_list": true,
+   "consent_state": "not_recorded",
+   "guardian_verified": false,
+   "marketing_allowed": false,
+   "block_reason": "not_recorded"
+  },
+  {
+   "user_id": "user_101",
+   "in_marketing_list": true,
+   "consent_state": "not_recorded",
+   "guardian_verified": false,
+   "marketing_allowed": false,
+   "block_reason": "not_recorded"
+  },
+  {
+   "user_id": "user_105",
+   "in_marketing_list": true,
+   "consent_state": "not_recorded",
+   "guardian_verified": false,
+   "marketing_allowed": false,
+   "block_reason": "not_recorded"
+  },
+  {
+   "user_id": "user_109",
+   "in_marketing_list": true,
+   "consent_state": "not_recorded",
+   "guardian_verified": false,
+   "marketing_allowed": false,
+   "block_reason": "not_recorded"
+  },
+  {
+   "user_id": "user_132",
+   "in_marketing_list": true,
+   "consent_state": "not_recorded",
+   "guardian_verified": false,
+   "marketing_allowed": false,
+   "block_reason": "not_recorded"
+  }
+ ],
+ "guidance": "Guidance only. This tool helps with privacy tasks; it does not make any organisation legally compliant and is not legal advice."
+}

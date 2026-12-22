@@ -1,0 +1,10 @@
+{
+ "status": "acknowledged",
+ "provider_holds": 0,
+ "attempts": 2,
+ "last_error": null,
+ "next_retry_at": null,
+ "fail_next": 0,
+ "mock": true,
+ "guidance": "Guidance only. This tool helps with privacy tasks; it does not make any organisation legally compliant and is not legal advice."
+}

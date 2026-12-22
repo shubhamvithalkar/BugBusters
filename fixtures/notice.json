@@ -1,0 +1,79 @@
+{
+ "language": "en",
+ "title": "How this shop uses your personal data",
+ "purposes": [
+  {
+   "purpose": "marketing_sms",
+   "label": "Marketing text messages",
+   "data": [
+    "name",
+    "phone number"
+   ],
+   "why": "Send you promotional text messages.",
+   "optional": true
+  },
+  {
+   "purpose": "marketing_email",
+   "label": "Marketing emails",
+   "data": [
+    "name",
+    "email address"
+   ],
+   "why": "Send you promotional emails.",
+   "optional": true
+  },
+  {
+   "purpose": "analytics",
+   "label": "Usage analytics",
+   "data": [
+    "user ID",
+    "counts of your orders and activity"
+   ],
+   "why": "Count how the shop is used. Never done for anyone under 18.",
+   "optional": true
+  },
+  {
+   "purpose": "order_fulfilment",
+   "label": "Orders and delivery",
+   "data": [
+    "name",
+    "phone number",
+    "delivery address",
+    "items and amounts"
+   ],
+   "why": "Deliver what you ordered and keep order records for accounting and tax.",
+   "optional": false
+  },
+  {
+   "purpose": "support",
+   "label": "Support",
+   "data": [
+    "name",
+    "phone number or email",
+    "the text of your messages"
+   ],
+   "why": "Answer your support requests.",
+   "optional": false
+  },
+  {
+   "purpose": "security_logging",
+   "label": "Security records",
+   "data": [
+    "user ID",
+    "time and type of each request"
+   ],
+   "why": "Detect misuse and keep an audit trail. No name or phone is stored here.",
+   "optional": false
+  }
+ ],
+ "withdraw": "Press Stop next to a choice on the Consent page. It takes one click, the same as Allow. To remove the details needed to run the service, ask for deletion on the Data and deletion page.",
+ "rights": "Deletion: use the Data and deletion page. Seeing a copy of your data, correcting it, or naming someone to act for you are not built into this demo; ask at privacy@shop.example (demo address).",
+ "grievance": "Write to privacy@shop.example (demo address). We aim to answer within 30 days (the Rules cap the published period at 90 days).",
+ "complaint": "You may also complain to the Data Protection Board of India. This demo does not file complaints for you.",
+ "kept_by_law": "Order records stay for accounting and tax without your name, phone or address. Security records hold only IDs.",
+ "grievance_days": 30,
+ "contact": "privacy@shop.example (demo address)",
+ "other_languages": "Only English is written out here. Hindi and Kannada versions of this notice still need to be drafted and reviewed.",
+ "status": "DRAFT shaped on Rule 3 of the DPDP Rules 2025. Rule 3 is not in force until about 13 May 2027 and the wording was read from a third-party copy.",
+ "guidance": "Guidance only. This tool helps with privacy tasks; it does not make any organisation legally compliant and is not legal advice."
+}
