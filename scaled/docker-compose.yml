@@ -1,0 +1,59 @@
+# ConsentMesh scaled-up stack (first cut). Start: docker compose up --build
+# Layout: browser -> cdn (cache, :8080) -> lb (round robin, :80) -> api1/api2/api3 -> postgres + kafka
+name: consentmesh-scaled
+networks:
+  mesh:
+    ipam: {config: [{subnet: 172.30.0.0/24}]}   # fixed addresses: nginx looks names up once, so a restarted server must keep its IP
+services:
+  postgres:
+    image: postgres:16
+    environment: {POSTGRES_USER: cm, POSTGRES_PASSWORD: cm_demo_only, POSTGRES_DB: shop}
+    volumes:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./data/out:/seed:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U cm -d shop"], interval: 3s, timeout: 3s, retries: 20}
+    networks: [mesh]
+  kafka:
+    image: apache/kafka:3.9.0
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    healthcheck: {test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null"], interval: 5s, timeout: 10s, retries: 20}
+    networks: [mesh]
+  api1: &api
+    build: ./api
+    networks: {mesh: {ipv4_address: 172.30.0.11}}
+    environment: {INSTANCE: api1, DB_DSN: "postgresql://cm:cm_demo_only@postgres/shop", KAFKA: "kafka:9092"}
+    depends_on: {postgres: {condition: service_healthy}, kafka: {condition: service_healthy}}
+  api2: {<<: *api, networks: {mesh: {ipv4_address: 172.30.0.12}}, environment: {INSTANCE: api2, DB_DSN: "postgresql://cm:cm_demo_only@postgres/shop", KAFKA: "kafka:9092"}}
+  api3: {<<: *api, networks: {mesh: {ipv4_address: 172.30.0.13}}, environment: {INSTANCE: api3, DB_DSN: "postgresql://cm:cm_demo_only@postgres/shop", KAFKA: "kafka:9092"}}
+  worker:   # consumes erasure requests from Kafka; one consumer group, so each request is handled once
+    networks: [mesh]
+    build: ./api
+    command: python worker.py
+    environment: {DB_DSN: "postgresql://cm:cm_demo_only@postgres/shop", KAFKA: "kafka:9092"}
+    depends_on: {postgres: {condition: service_healthy}, kafka: {condition: service_healthy}}
+  lb:
+    image: nginx:1.27-alpine
+    networks: {mesh: {ipv4_address: 172.30.0.20}}
+    volumes: ["./nginx/lb.conf:/etc/nginx/conf.d/default.conf:ro"]
+    depends_on: [api1, api2, api3]
+  cdn:      # local nginx cache standing in for a CDN: serves a small status page and caches its static files
+    networks: [mesh]
+    image: nginx:1.27-alpine
+    ports: ["8080:80"]
+    volumes:
+      - ./nginx/cdn.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./web:/usr/share/nginx/html:ro
+    depends_on: [lb]
+volumes: {pgdata: {}}

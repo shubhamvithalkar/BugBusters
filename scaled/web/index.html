@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ConsentMesh scaled stack</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><h1>ConsentMesh <span>scaled stack</span></h1>
+<p class="note">Demo of the scaled-up build: 3 servers behind a load balancer, Postgres, Kafka. Synthetic data only. Guidance only, not legal advice. The single-server dashboard with the full feature set runs separately on port 8000.</p></header>
+<main>
+<section class="card"><h2>1. Which server answered?</h2>
+<p>Every request goes through one front door and the load balancer picks a server. Stop one with <code>docker compose stop api2</code> and watch it drop out while the page keeps working.</p>
+<div id="live" class="live">checking...</div>
+<div class="row"><button id="ping9">Ask 9 times</button><span id="spread" class="muted"></span></div></section>
+
+<section class="card"><h2>2. Consent decides whether a message is sent</h2>
+<label>Customer <input id="cid1" value="cust_0000002"></label>
+<div class="row"><button id="allow" class="ok">Allow</button><button id="stop" class="warn">Stop</button><button id="send">Try sending a text</button></div>
+<p id="out1" class="result" role="status"></p></section>
+
+<section class="card"><h2>3. Erase a person (queued in Kafka, done by a worker)</h2>
+<label>Customer <input id="cid2" value="cust_0000009"></label>
+<div class="row"><button id="show">Show their record</button><button id="erase" class="warn">Erase</button></div>
+<div id="rec" class="rec"></div><p id="out2" class="result" role="status"></p>
+<p class="muted">Orders keep their amounts (tax records); names, phones, emails, addresses and delivery details are replaced by [erased].</p></section>
+
+<section class="card"><h2>4. Is the log intact?</h2>
+<p>Every consent change, blocked send and erasure is written to a log where each entry is locked to the one before it. Three different servers write to it.</p>
+<div class="row"><button id="verify">Check the log</button></div><p id="out3" class="result" role="status"></p></section>
+</main>
+<script src="/static/app.js"></script></body></html>
